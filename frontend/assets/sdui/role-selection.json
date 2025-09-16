@@ -1,0 +1,80 @@
+{
+  "type": "Column",
+  "padding": {
+    "top": 24,
+    "bottom": 24,
+    "left": 24,
+    "right": 24
+  },
+  "children": [
+    {
+      "type": "Text",
+      "value": "Select your service role",
+      "style": {
+        "fontSize": 24,
+        "fontWeight": "bold",
+        "color": "#212121"
+      }
+    },
+    {
+      "type": "Text",
+      "value": "You need to identify your role to continue.",
+      "style": {
+        "fontSize": 14,
+        "color": "#757575"
+      },
+      "padding": {
+        "top": 8,
+        "bottom": 32
+      }
+    },
+    {
+      "type": "Button",
+      "label": "Field Executive",
+      "icon": "engineering",
+      "style": {
+        "backgroundColor": "#007C2F",
+        "color": "#FFFFFF"
+      },
+      "padding": {
+        "bottom": 16
+      },
+      "action": {
+        "type": "navigate",
+        "route": "/login-exec"
+      }
+    },
+    {
+      "type": "Button",
+      "label": "Delivery Man",
+      "icon": "delivery_dining",
+      "style": {
+        "backgroundColor": "#007C2F",
+        "color": "#FFFFFF"
+      },
+      "padding": {
+        "bottom": 16
+      },
+      "action": {
+        "type": "navigate",
+        "route": "/login-delivery"
+      }
+    },
+    {
+      "type": "Button",
+      "label": "Sales Person",
+      "icon": "person",
+      "style": {
+        "backgroundColor": "#007C2F",
+        "color": "#FFFFFF"
+      },
+      "padding": {
+        "bottom": 16
+      },
+      "action": {
+        "type": "navigate",
+        "route": "/login-sales"
+      }
+    }
+  ]
+}

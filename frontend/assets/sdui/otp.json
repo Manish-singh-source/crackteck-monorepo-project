@@ -1,0 +1,110 @@
+{
+  "type": "Column",
+  "padding": {
+    "top": 40,
+    "bottom": 24,
+    "left": 24,
+    "right": 24
+  },
+  "children": [
+    {
+      "type": "Text",
+      "value": "Verifying your number",
+      "style": {
+        "fontSize": 24,
+        "fontWeight": "bold",
+        "color": "#212121"
+      },
+      "padding": {
+        "bottom": 8
+      }
+    },
+    {
+      "type": "Text",
+      "value": "We've sent your verification code to {phone}",
+      "style": {
+        "fontSize": 14,
+        "color": "#757575"
+      },
+      "padding": {
+        "bottom": 40
+      }
+    },
+    {
+      "type": "OtpInput",
+      "fieldName": "otp",
+      "padding": {
+        "bottom": 32
+      }
+    },
+    {
+      "type": "Button",
+      "label": "Verify",
+      "style": {
+        "backgroundColor": "#007C2F",
+        "color": "#FFFFFF"
+      },
+      "padding": {
+        "bottom": 24
+      },
+      "action": {
+        "type": "api_call",
+        "endpoint": "/api/v1/auth/verify-otp",
+        "method": "POST",
+        "onSuccess": {
+          "type": "navigate",
+          "route": "/location"
+        },
+        "onError": {
+          "type": "show_snackbar",
+          "message": "Invalid OTP. Please try again."
+        }
+      }
+    },
+    {
+      "type": "Row",
+      "alignment": "center",
+      "children": [
+        {
+          "type": "Text",
+          "value": "Didn't receive code? ",
+          "style": {
+            "fontSize": 12,
+            "color": "#757575"
+          }
+        },
+        {
+          "type": "Timer",
+          "seconds": 120,
+          "prefix": "Resend code (",
+          "suffix": "s left)",
+          "style": {
+            "fontSize": 12,
+            "color": "#757575"
+          }
+        }
+      ]
+    },
+    {
+      "type": "Link",
+      "label": "Resend Code",
+      "style": {
+        "color": "#007C2F",
+        "fontWeight": "bold",
+        "fontSize": 12
+      },
+      "padding": {
+        "top": 16
+      },
+      "action": {
+        "type": "api_call",
+        "endpoint": "/api/v1/auth/send-otp",
+        "method": "POST",
+        "onSuccess": {
+          "type": "show_snackbar",
+          "message": "OTP sent successfully!"
+        }
+      }
+    }
+  ]
+}

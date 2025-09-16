@@ -1,0 +1,112 @@
+{
+  "type": "Column",
+  "padding": {
+    "top": 24,
+    "bottom": 24,
+    "left": 24,
+    "right": 24
+  },
+  "children": [
+    {
+      "type": "Text",
+      "value": "Sales Person Login",
+      "style": {
+        "fontSize": 24,
+        "fontWeight": "bold",
+        "color": "#212121"
+      }
+    },
+    {
+      "type": "Text",
+      "value": "Enter your registered phone number to continue",
+      "style": {
+        "fontSize": 14,
+        "color": "#757575"
+      },
+      "padding": {
+        "top": 8,
+        "bottom": 32
+      }
+    },
+    {
+      "type": "Input",
+      "label": "Phone Number",
+      "fieldName": "phone",
+      "keyboardType": "phone",
+      "validator": "required",
+      "padding": {
+        "bottom": 24
+      }
+    },
+    {
+      "type": "Button",
+      "label": "Send OTP",
+      "style": {
+        "backgroundColor": "#007C2F",
+        "color": "#FFFFFF"
+      },
+      "padding": {
+        "bottom": 16
+      },
+      "action": {
+        "type": "api_call",
+        "endpoint": "/auth/login",
+        "method": "POST",
+        "data": {
+          "role": "sales"
+        },
+        "onSuccess": {
+          "type": "navigate",
+          "route": "/otp"
+        },
+        "onError": {
+          "type": "show_dialog",
+          "title": "Phone Not Registered",
+          "message": "Phone number is not registered for Sales Person role. Please sign up first.",
+          "buttons": [
+            {
+              "label": "Sign Up",
+              "action": {
+                "type": "navigate",
+                "route": "/signup?role=sales"
+              }
+            },
+            {
+              "label": "Cancel",
+              "action": {
+                "type": "navigate",
+                "route": "/role-select"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Row",
+      "alignment": "center",
+      "children": [
+        {
+          "type": "Text",
+          "value": "Don't have an account? ",
+          "style": {
+            "fontSize": 14,
+            "color": "#757575"
+          }
+        },
+        {
+          "type": "Link",
+          "label": "Sign Up",
+          "style": {
+            "color": "#007C2F",
+            "fontWeight": "bold"
+          },
+          "action": {
+            "type": "navigate",
+            "route": "/signup?role=sales"
+          }
+        }
+      ]
+    }
+  ]
+}
